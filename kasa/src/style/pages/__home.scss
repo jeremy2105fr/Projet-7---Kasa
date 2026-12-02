@@ -3,24 +3,36 @@
 
 
 .HomeSection {
-    width: 90%;
+    width: calc(90% - vars.$spacing-xl);
     height: 785px;
     border-radius: vars.$radius-card;
 
-    padding: 10px 25% 10px 48%;
-    margin-top: 10px;
-    margin-bottom: 10px;
+    padding: vars.$spacing-md;
+    margin-top: vars.$spacing-md;
+    margin-bottom: vars.$spacing-md;
 
     overflow-y: auto;
-    background-color: #F6F6F6;
+    scrollbar-width: none;
+
+    &::-webkit-scrollbar {
+        display: none;
+    }
+
+    background-color: vars.$color-surface;
 
     display: grid;
-    grid-template-columns: 335px;
-    grid-template-rows: 255px 255px 255px 255px 255px 255px;
-    gap: 10px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(6, vars.$home-card-size-mobile);
+    grid-auto-rows: vars.$home-card-size-mobile;
+    gap: vars.$spacing-md;
 
     .BoiteLocation {
         position: relative;
+        width: 100%;
+        max-width: vars.$home-card-size-mobile;
+        aspect-ratio: 1;
+        justify-self: center;
+        align-self: center;
         overflow: hidden;
         background-color: vars.$color-primary;
         border-radius: vars.$radius-card;
@@ -31,9 +43,9 @@
             display: flex;
             align-items: flex-end;
             box-sizing: border-box;
-            padding: 20px;
+            padding: vars.$spacing-xl;
             font-weight: 700;
-            color: white;
+            color: vars.$color-white;
             text-decoration: none;
             font-size: 18px;
             text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
@@ -49,9 +61,7 @@
         img {
             position: absolute;
             inset: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
+            @include mixins.cover-image;
         }
 
         span {
@@ -63,9 +73,11 @@
 
 @include mixins.respond-up(vars.$breakpoint-tablet) {
     .HomeSection {
-        padding: 10px 0 10px 8%;
+        width: 90%;
+        padding: vars.$spacing-md 0 vars.$spacing-md 8%;
         grid-template-columns: 0.45fr 0.45fr;
-        grid-template-rows: 255px 255px 255px;
+        grid-template-rows: repeat(3, vars.$home-card-size-mobile);
+        grid-auto-rows: vars.$home-card-size-mobile;
     }
 }
 
@@ -73,18 +85,20 @@
     .HomeSection {
         width: 100%;
         height: 770px;
-        padding: 30px;
+        padding: vars.$spacing-2xl;
         box-sizing: border-box;
-        border-radius: 25px;
+        border-radius: vars.$radius-panel;
 
         grid-template-columns: 0.33fr 0.33fr 0.33fr;
-        grid-template-rows: 340px 340px;
-        gap: 30px;
+        grid-template-rows: repeat(2, vars.$home-card-size-desktop);
+        grid-auto-rows: vars.$home-card-size-desktop;
+        gap: vars.$spacing-2xl;
 
-        scrollbar-width: none;
-
-        &::-webkit-scrollbar {
-            display: none;
+        .BoiteLocation {
+            max-width: none;
+            aspect-ratio: auto;
+            justify-self: stretch;
+            align-self: stretch;
         }
     }
 }

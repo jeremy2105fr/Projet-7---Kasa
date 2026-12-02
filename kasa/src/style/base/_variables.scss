@@ -1,12 +1,33 @@
-// Couleur d'accent des menus, cartes, tags et textes mis en évidence.
+// Palette
 $color-primary: #FF6060;
+$color-surface: #F6F6F6;
+$color-placeholder: #C4C4C4;
+$color-text: #333;
+$color-black: #000;
+$color-white: #FFF;
 
 // Responsive
+$breakpoint-mobile-wide: 451px;
 $breakpoint-tablet: 768px;
 $breakpoint-desktop: 1024px;
 
-// Arrondi des cartes d'accueil et de l'image du logement.
-$radius-card: 10px;
+// Espacements réutilisés
+$spacing-xs: 5px;
+$spacing-sm: 8px;
+$spacing-md: 10px;
+$spacing-lg: 15px;
+$spacing-xl: 20px;
+$spacing-2xl: 30px;
 
-// Arrondi de la bannière et de son voile.
-$radius-banner: 15px;
+// Dimensions des cartes de logement
+$home-card-size-mobile: 255px;
+$home-card-size-desktop: 340px;
+
+// Arrondis
+$radius-small: 5px;
+$radius-card: 10px;
+$radius-medium: 15px;
+$radius-panel: 25px;
+
+// Typographie
+$font-family-base: Montserrat;

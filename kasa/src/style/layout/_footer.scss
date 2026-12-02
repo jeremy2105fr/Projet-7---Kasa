@@ -2,21 +2,17 @@
 @use '../base/mixins' as mixins;
 
 footer {
-    background-color: black;
-    color: white;
+    background-color: vars.$color-black;
+    color: vars.$color-white;
 
     width: 100%;
     height: 375px;
-    box-shadow: 0 0 0 100vmax black;
+    box-shadow: 0 0 0 100vmax vars.$color-black;
     clip-path: inset(0 -100vmax);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    @include mixins.flex-center;
 
     .signature {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
+        @include mixins.flex-between;
         flex-direction: column;
 
         width: 35%;

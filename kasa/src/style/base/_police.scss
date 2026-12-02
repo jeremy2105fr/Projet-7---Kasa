@@ -1,4 +1,6 @@
+@use './variables' as vars;
+
 // Police
 * {
-    font-family: montserrat;
+    font-family: vars.$font-family-base;
 }
