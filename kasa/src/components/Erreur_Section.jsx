@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 
 //importation images
-import Errata from '../style/assets/images/404.png'
+import Errata from '../style/assets/Images/404.png'
 
 function Erreur_Section() {
   return (

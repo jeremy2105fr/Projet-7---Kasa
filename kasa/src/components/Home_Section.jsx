@@ -36,7 +36,7 @@ function Home_Section() {
       {!chargement && !erreur && logements.map((logement) => (
         // L'identifiant permet à React de reconnaître chaque carte.
         <article className="BoiteLocation" key={logement.id}>
-          <Link className="Location_link" to="/logement">
+          <Link className="Location_link" to={`/logement/${logement.id}`}>
             <img src={logement.cover} alt="" />
             <span>{logement.title}</span>
           </Link>

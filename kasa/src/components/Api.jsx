@@ -17,3 +17,25 @@ export async function getLogements() {
     throw error
   }
 }
+
+// Récupère un seul logement à partir de son identifiant.
+export async function getLogement(id) {
+  try {
+    const reponse = await fetch(`${API_URL}/${encodeURIComponent(id)}`)
+
+    if (!reponse.ok) {
+      if (reponse.status === 404) {
+        throw new Error('Logement introuvable.')
+      }
+
+      throw new Error(`Erreur HTTP ${reponse.status}`)
+    }
+
+    return await reponse.json()
+  } catch (error) {
+    if (!(error instanceof Error && error.message === 'Logement introuvable.')) {
+      console.error('Échec du chargement du logement :', error)
+    }
+    throw error
+  }
+}

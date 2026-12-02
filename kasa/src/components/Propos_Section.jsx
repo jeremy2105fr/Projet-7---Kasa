@@ -1,7 +1,7 @@
 import { useSousMenu } from './Sous_Menu'
 
 //importation images
-import Vector from '../style/assets/icons/Vector.png'
+import PetitVector from '../style/assets/icons/petit_vecteur.png'
 
 const sections = [
   {
@@ -41,7 +41,7 @@ function Propos_Section() {
                 aria-controls={idContenu}
                 onClick={() => basculerMenu(index)}
               >
-                <img src={Vector} alt="" />
+                <img src={PetitVector} alt="" />
               </button>
             </div>
             <div id={idContenu} className={`Description ${classeMenu(index)}`}>
