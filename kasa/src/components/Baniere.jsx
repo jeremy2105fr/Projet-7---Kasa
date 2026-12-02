@@ -1,3 +1,4 @@
+// Gère la bannière de la page d'accueil
 function Baniere() {
   return (
     <>

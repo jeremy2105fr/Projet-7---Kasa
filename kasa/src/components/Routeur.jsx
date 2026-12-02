@@ -1,4 +1,4 @@
-// Défini le router à partir de BrowserRouter de 'react-router-dom'
+// Gère le routage des pages et l'affichage des composants correspondants
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 
 // Importer les différente pages

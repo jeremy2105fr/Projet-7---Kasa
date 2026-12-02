@@ -1,3 +1,4 @@
+// Gère la partie header
 import { Link } from 'react-router-dom'
 
 //importation images
@@ -13,8 +14,8 @@ function Header({ alignment = 'banner' }) {
         </div>
         
       <nav>
-          <Link className='navbar_link' to="/">Acceuil</Link>
-          <Link className='navbar_link' to="/a-propos">A propos</Link>
+          <Link className='navbar_link' to="/">Accueil</Link>
+          <Link className='navbar_link' to="/a-propos">À propos</Link>
       </nav>
       </header>
     </>

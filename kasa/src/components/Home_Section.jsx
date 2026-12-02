@@ -1,3 +1,4 @@
+// Gère la section principale de la page d'accueil et amène aux pages des logements
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { getLogements } from './Api.jsx'

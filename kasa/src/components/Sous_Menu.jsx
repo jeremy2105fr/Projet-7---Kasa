@@ -1,3 +1,4 @@
+// Gère l'état des sous-menus pour les composants qui en ont besoin
 import { useState } from 'react'
 
 export function useSousMenu() {

@@ -1,12 +1,15 @@
+// Affiche la page logement en fonction de l'ID du logement sélectionné et récupère les données depuis l'API
 import { useEffect, useState } from 'react'
 import { Navigate, useParams } from 'react-router-dom'
 import { useSousMenu } from './Sous_Menu'
 import { getLogement } from './Api.jsx'
 
+// Importation d'images et d'icônes
 import Vector from '../style/assets/icons/Vector.png'
 import PetitVector from '../style/assets/icons/petit_vecteur.png'
 import EtoileActive from '../style/assets/icons/star-active.svg'
 import EtoileInactif from '../style/assets/icons/star-inactif.svg'
+
 
 function Logement_Section() {
   const { id } = useParams()
@@ -20,6 +23,7 @@ function Logement_Section() {
   useEffect(() => {
     let actif = true
 
+    // Fonction asynchrone pour charger les données du logement depuis l'API
     async function chargerLogement() {
       try {
         const donnees = await getLogement(id)
@@ -41,7 +45,7 @@ function Logement_Section() {
         }
       }
     }
-
+ // Appelle la fonction pour charger les données du logement
     chargerLogement()
 
     return () => {
@@ -65,6 +69,7 @@ function Logement_Section() {
     )
   }
 
+  // Gestion du carrousel d'images
   const images = logement.pictures?.length ? logement.pictures : [logement.cover]
   const imagePrecedente = () => {
     setImageIndex((indexActuel) => (indexActuel - 1 + images.length) % images.length)
@@ -75,6 +80,7 @@ function Logement_Section() {
 
   return (
     <section className="LogementSection">
+      {/* Carrousel d'images */}
       <div id="Caroussel">
         <div id="FondCaroussel">
           <img src={images[imageIndex]} alt={`${logement.title} - image ${imageIndex + 1}`} />
@@ -93,7 +99,7 @@ function Logement_Section() {
           </div>
         )}
       </div>
-
+      {/* Informations sur le logement */}
       <div className="LogementDescription">
         <div className="LogementInfoConteneur">
           <div className="Logement">
@@ -114,6 +120,7 @@ function Logement_Section() {
             </div>
           </div>
 
+         {/* Informations sur l'hôte et la note du logement */}
           <div id="InfoNote">
             <div className="BoiteEtoile" role="img" aria-label={`Note : ${logement.rating} sur 5`}>
               {[1, 2, 3, 4, 5].map((etoile) => (
@@ -138,7 +145,8 @@ function Logement_Section() {
             </div>
           </div>
         </div>
-
+        
+        {/* Description et équipements du logement */}
         <div className="MenuInfos">
           <div className="Menus Deroulement">
             <div className="MenuRouge">

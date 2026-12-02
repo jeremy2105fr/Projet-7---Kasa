@@ -1,3 +1,5 @@
+// Gère les appels à l'API pour récupérer les données des logements
+
 const API_URL = 'http://localhost:8080/api/properties'
 
 // Récupère les données de l'API
@@ -8,7 +10,7 @@ export async function getLogements() {
     if (!reponse.ok) {
       throw new Error(`Erreur HTTP ${reponse.status}`)
     }
-
+     // Affiche un message si le chargement de l'API est réussi ou non
     const logements = await reponse.json()
     console.info('Chargement de l’API réussi.')
     return logements
@@ -30,7 +32,7 @@ export async function getLogement(id) {
 
       throw new Error(`Erreur HTTP ${reponse.status}`)
     }
-
+ // Affiche un message si le chargement de l'API est réussi ou non
     return await reponse.json()
   } catch (error) {
     if (!(error instanceof Error && error.message === 'Logement introuvable.')) {

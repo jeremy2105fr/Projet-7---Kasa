@@ -1,3 +1,4 @@
+// Gère la section de la page d'Erreur
 import { Link } from 'react-router-dom'
 
 //importation images
