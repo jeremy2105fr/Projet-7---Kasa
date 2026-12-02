@@ -153,8 +153,14 @@ function Logement_Section() {
                 <img src={PetitVector} alt="" />
               </button>
             </div>
-            <div id="description-logement" className={`Description ${classeMenu('description')}`}>
-              <p>{logement.description}</p>
+            <div
+              id="description-logement"
+              className={`Description ${classeMenu('description')}`}
+              aria-hidden={!menuOuvert('description')}
+            >
+              <div className="DescriptionContenu">
+                <p>{logement.description}</p>
+              </div>
             </div>
           </div>
 
@@ -171,12 +177,18 @@ function Logement_Section() {
                 <img src={PetitVector} alt="" />
               </button>
             </div>
-            <div id="equipements-logement" className={`Description ${classeMenu('equipements')}`}>
-              <ul>
-                {logement.equipments.map((equipement) => (
-                  <li key={equipement}>{equipement}</li>
-                ))}
-              </ul>
+            <div
+              id="equipements-logement"
+              className={`Description ${classeMenu('equipements')}`}
+              aria-hidden={!menuOuvert('equipements')}
+            >
+              <div className="DescriptionContenu">
+                <ul>
+                  {logement.equipments.map((equipement) => (
+                    <li key={equipement}>{equipement}</li>
+                  ))}
+                </ul>
+              </div>
             </div>
           </div>
         </div>

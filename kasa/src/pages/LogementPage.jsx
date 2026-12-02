@@ -6,7 +6,7 @@ import Footer from '../components/Footer.jsx'
 function LogementPage() {
   return (
     <>
-      <Header />
+      <Header alignment="carousel" />
       <LogementSection />
       <Footer />
     </>

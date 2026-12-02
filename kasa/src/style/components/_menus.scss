@@ -42,7 +42,18 @@
     }
 
     .Description {
-        padding: 2px 10px 0 10px;
+        display: grid;
+        grid-template-rows: 0fr;
+        overflow: hidden;
+        opacity: 0;
+        padding: 0 10px;
+        box-sizing: border-box;
+        transition: grid-template-rows 0.3s ease, opacity 0.2s ease, padding 0.3s ease;
+
+        .DescriptionContenu {
+            min-height: 0;
+            overflow: hidden;
+        }
     }
 }
 
@@ -50,12 +61,17 @@
     list-style-type: none;
 }
 
-.Ferme {
-    display: none;
+.Description.Ouvert {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    padding-top: 2px;
 }
 
-.Ouvert {
-    display: block;
+@media (prefers-reduced-motion: reduce) {
+    .Deroulement .Description,
+    .Deroulement .MenuRouge img {
+        transition: none;
+    }
 }
 
 .LogementDescription .MenuInfos {

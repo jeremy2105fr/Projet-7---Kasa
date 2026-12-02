@@ -4,7 +4,7 @@
 
 #root {
     max-width: vars.$breakpoint-tablet - 1px;
-    background-color: rgb(124, 124, 224);
+    // background-color: rgb(124, 124, 224);
 
     display: flex;
     flex-direction: column;
@@ -17,7 +17,7 @@
     #root {
         max-width: vars.$breakpoint-desktop - 1px;
         padding: 0 8% 0 8%;
-        background-color: rgb(233, 169, 169);
+        // background-color: rgb(233, 169, 169);
     }
 
 }
@@ -27,6 +27,6 @@
     #root {
         max-width: 100%;
         padding: 0 12% 0 12%;
-        background-color: rgb(162, 232, 162);
+        // background-color: rgb(162, 232, 162);
     }
 }

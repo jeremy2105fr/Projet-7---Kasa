@@ -3,11 +3,11 @@ import { Link } from 'react-router-dom'
 //importation images
 import Logo from '../style/assets/logos/logo.png'
 
-function Header() {
+function Header({ alignment = 'banner' }) {
   
   return (
     <>
-      <header>
+      <header className={`header--${alignment}`}>
         <div className='KasaLogo'>
           <img src={Logo} alt="Logo Kasa" />
         </div>

@@ -62,6 +62,18 @@ header {
                 font-size: 1.3em;
             }
         }
+    }
+}
 
+@include mixins.respond-up(vars.$breakpoint-desktop) {
+    header {
+        width: 99%;
+        justify-content: space-between;
+        gap: 0;
+        padding: 2% 0 0;
+    }
+
+    header.header--carousel {
+        width: 80%;
     }
 }

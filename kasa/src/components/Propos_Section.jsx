@@ -18,7 +18,7 @@ const sections = [
   },
   {
     titre: 'Sécurité',
-    contenu: "La sécurité est ka priorité de Kasa. Aussi bien pour nos hôtes que pour les voyageurs, chaque logement correspond aux critère de sécurité établis par nos services. En laissant une note aussi bien à nos à l'hôte qu'au locataire, cela permet à nos équipe de vérifier que les stadars sont bien respctés. Nous organisons également des ateliers sur la sécurité domestique pour nos hôtes.",
+    contenu: "La sécurité est la priorité de Kasa. Aussi bien pour nos hôtes que pour les voyageurs, chaque logement correspond aux critère de sécurité établis par nos services. En laissant une note aussi bien à nos à l'hôte qu'au locataire, cela permet à nos équipe de vérifier que les stadars sont bien respctés. Nous organisons également des ateliers sur la sécurité domestique pour nos hôtes.",
   },
 ]
 
@@ -44,8 +44,14 @@ function Propos_Section() {
                 <img src={PetitVector} alt="" />
               </button>
             </div>
-            <div id={idContenu} className={`Description ${classeMenu(index)}`}>
-              <p>{section.contenu}</p>
+            <div
+              id={idContenu}
+              className={`Description ${classeMenu(index)}`}
+              aria-hidden={!menuOuvert(index)}
+            >
+              <div className="DescriptionContenu">
+                <p>{section.contenu}</p>
+              </div>
             </div>
           </div>
         )

@@ -252,14 +252,14 @@
 
 
             .Description {
-                width: 60%;
+                width: 100%;
             }
 
             .Description {
                 p {
                     margin: 10px 5px 10px 5px;
-                    display: inline-block;
-                    width: 100%;
+                    display: block;
+                    width: auto;
                 }
             }
 
