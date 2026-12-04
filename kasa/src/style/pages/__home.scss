@@ -1,104 +1,112 @@
 @use '../base/variables' as vars;
 @use '../base/mixins' as mixins;
 
-
-.HomeSection {
-    width: calc(90% - vars.$spacing-xl);
-    height: 785px;
-    border-radius: vars.$radius-card;
-
-    padding: vars.$spacing-md;
-    margin-top: vars.$spacing-md;
-    margin-bottom: vars.$spacing-md;
-
-    overflow-y: auto;
-    scrollbar-width: none;
-
-    &::-webkit-scrollbar {
-        display: none;
-    }
-
-    background-color: vars.$color-surface;
-
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: repeat(6, vars.$home-card-size-mobile);
-    grid-auto-rows: vars.$home-card-size-mobile;
-    gap: vars.$spacing-md;
-
-    .BoiteLocation {
-        position: relative;
-        width: 100%;
-        max-width: vars.$home-card-size-mobile;
-        aspect-ratio: 1;
-        justify-self: center;
-        align-self: center;
-        overflow: hidden;
-        background-color: vars.$color-primary;
+// Affichage et apparance de la page d'accueil
+    // Partie mobile
+    .HomeSection {
+        width: calc(90% - vars.$spacing-xl);
+        height: 785px;
         border-radius: vars.$radius-card;
 
-        a {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: flex-end;
-            box-sizing: border-box;
-            padding: vars.$spacing-xl;
-            font-weight: 700;
-            color: vars.$color-white;
-            text-decoration: none;
-            font-size: 18px;
-            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+        padding: vars.$spacing-md;
+        margin-top: vars.$spacing-md;
+        margin-bottom: vars.$spacing-md;
+
+        overflow-y: auto;
+        scrollbar-width: none;
+        // Desactivation de la barre de défilement pour les navigateurs basés sur Webkit (Chrome, Safari, Edge)
+        &::-webkit-scrollbar {
+            display: none;
         }
 
-        a::after {
-            content: '';
-            position: absolute;
-            inset: 45% 0 0;
-            background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
-        }
-
-        img {
-            position: absolute;
-            inset: 0;
-            @include mixins.cover-image;
-        }
-
-        span {
-            position: relative;
-            z-index: 1;
-        }
-    }
-}
-
-@include mixins.respond-up(vars.$breakpoint-tablet) {
-    .HomeSection {
-        width: 90%;
-        padding: vars.$spacing-md 0 vars.$spacing-md 8%;
-        grid-template-columns: 0.45fr 0.45fr;
-        grid-template-rows: repeat(3, vars.$home-card-size-mobile);
+        background-color: vars.$color-surface;
+        // Passe en mode grille avec 1 colonne et 6 lignes pour les cartes de logements
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: repeat(6, vars.$home-card-size-mobile);
         grid-auto-rows: vars.$home-card-size-mobile;
-    }
-}
+        gap: vars.$spacing-md;
 
-@include mixins.respond-up(vars.$breakpoint-desktop) {
-    .HomeSection {
-        width: 100%;
-        height: 770px;
-        padding: vars.$spacing-2xl;
-        box-sizing: border-box;
-        border-radius: vars.$radius-panel;
-
-        grid-template-columns: 0.33fr 0.33fr 0.33fr;
-        grid-template-rows: repeat(2, vars.$home-card-size-desktop);
-        grid-auto-rows: vars.$home-card-size-desktop;
-        gap: vars.$spacing-2xl;
-
+        // Affichage des cartes des logements
         .BoiteLocation {
-            max-width: none;
-            aspect-ratio: auto;
-            justify-self: stretch;
-            align-self: stretch;
+            position: relative;
+            width: 100%;
+            max-width: vars.$home-card-size-mobile;
+            aspect-ratio: 1;
+            justify-self: center;
+            align-self: center;
+            overflow: hidden;
+            background-color: vars.$color-primary;
+            border-radius: vars.$radius-card;
+
+            // Liens vers les pages de logements
+            a {
+                position: absolute;
+                inset: 0;
+                display: flex;
+                align-items: flex-end;
+                box-sizing: border-box;
+                padding: vars.$spacing-xl;
+                font-weight: 700;
+                color: vars.$color-white;
+                text-decoration: none;
+                font-size: 18px;
+                text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+            }
+
+            a::after {
+                content: '';
+                position: absolute;
+                inset: 45% 0 0;
+                background: linear-gradient(transparent, rgba(0, 0, 0, 0.65));
+            }
+
+            // Image de la carte du logement
+            img {
+                position: absolute;
+                inset: 0;
+                @include mixins.cover-image;
+            }
+
+            // Titre du logement
+            span {
+                position: relative;
+                z-index: 1;
+            }
         }
     }
-}
+
+    // Partie tablette
+    @include mixins.respond-up(vars.$breakpoint-tablet) {
+        .HomeSection {
+            // Passe en mode grille avec 2 colonnes et 3 lignes pour les cartes de logements
+            width: 90%;
+            padding: vars.$spacing-md 0 vars.$spacing-md 8%;
+            grid-template-columns: 0.45fr 0.45fr;
+            grid-template-rows: repeat(3, vars.$home-card-size-mobile);
+            grid-auto-rows: vars.$home-card-size-mobile;
+        }
+    }
+    
+    // Partie desktop
+    @include mixins.respond-up(vars.$breakpoint-desktop) {
+        .HomeSection {
+            width: 100%;
+            height: 770px;
+            padding: vars.$spacing-2xl;
+            box-sizing: border-box;
+            border-radius: vars.$radius-panel;
+            // Passe en mode grille avec 3 colonnes et 2 lignes pour les cartes de logements
+            grid-template-columns: 0.33fr 0.33fr 0.33fr;
+            grid-template-rows: repeat(2, vars.$home-card-size-desktop);
+            grid-auto-rows: vars.$home-card-size-desktop;
+            gap: vars.$spacing-2xl;
+
+            .BoiteLocation {
+                max-width: none;
+                aspect-ratio: auto;
+                justify-self: stretch;
+                align-self: stretch;
+            }
+        }
+    }

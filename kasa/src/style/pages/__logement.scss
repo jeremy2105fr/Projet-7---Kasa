@@ -1,340 +1,361 @@
 @use '../base/variables' as vars;
 @use '../base/mixins' as mixins;
 
-.LogementSection {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-
-    margin: vars.$spacing-xl 0;
-
-    background-color: vars.$color-white;
-
-    #Caroussel {
-        width: 80%;
-        height: 513px;
-        position: relative;
-
-        #FondCaroussel {
-            width: 100%;
-            height: 100%;
-            z-index: 1;
-            position: relative;
-
-            img {
-                border-radius: vars.$radius-card;
-                @include mixins.cover-image;
-            }
-        }
-
-        .MenuFleche {
-            width: 100%;
-            height: 100%;
-            position: absolute;
-            z-index: 2;
-            inset: 0;
-
-            @include mixins.flex-between;
-            padding: 0 vars.$spacing-xl;
-            box-sizing: border-box;
-
-            button {
-                width: 48px;
-                height: 50px;
-                padding: 0;
-                border: 0;
-                background: transparent;
-                @include mixins.flex-center;
-                z-index: 3;
-                cursor: pointer;
-                transition: transform 0.2s ease;
-                &:hover {
-                    transform: scale(1.08);
-                }
-
-                &:focus-visible {
-                    outline: 2px solid vars.$color-white;
-                    outline-offset: 3px;
-                }
-
-                img {
-                    width: 100%;
-                    height: 100%;
-                    display: block;
-                }
-
-                #FlecheGauche {
-                    transform: rotate(180deg);
-                }
-            }
-
-            .CompteurImage {
-                position: absolute;
-                bottom: vars.$spacing-xl;
-                left: 50%;
-                transform: translateX(-50%);
-                color: vars.$color-white;
-                font-weight: 700;
-                text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
-            }
-
-        }
-    }
-
-    .LogementDescription {
-
+// Affichage et apparance de la page logement
+    // Partie mobile
+    .LogementSection {
         display: flex;
         flex-direction: column;
         align-items: center;
-        justify-content: space-evenly;
         width: 100%;
-        gap: vars.$spacing-lg;
-        margin-top: vars.$spacing-lg;
 
-        .LogementInfoConteneur {
-            width: 100%;
+        margin: vars.$spacing-xl 0;
+
+        background-color: vars.$color-white;
+
+        // Caroussel d'image du logement
+        #Caroussel {
+            width: 80%;
+            height: 513px;
+            position: relative;
+
+            // Fond du caroussel
+            #FondCaroussel {
+                width: 100%;
+                height: 100%;
+                z-index: 1;
+                position: relative;
+
+                img {
+                    border-radius: vars.$radius-card;
+                    @include mixins.cover-image;
+                }
+            }
+
+            // Flèche de navigation du caroussel
+            .MenuFleche {
+                width: 100%;
+                height: 100%;
+                position: absolute;
+                z-index: 2;
+                inset: 0;
+
+                @include mixins.flex-between;
+                padding: 0 vars.$spacing-xl;
+                box-sizing: border-box;
+
+                button {
+                    width: 48px;
+                    height: 50px;
+                    padding: 0;
+                    border: 0;
+                    background: transparent;
+                    @include mixins.flex-center;
+                    z-index: 3;
+                    cursor: pointer;
+                    transition: transform 0.2s ease;
+                    &:hover {
+                        transform: scale(1.08);
+                    }
+
+                    &:focus-visible {
+                        outline: 2px solid vars.$color-white;
+                        outline-offset: 3px;
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        display: block;
+                    }
+                    
+                }
+                // Inverser la flèche gauche
+                #FlecheGauche {
+                    img {
+                        transform: rotate(180deg);
+                    }
+                }
+
+                // Compteur d'image du caroussel
+                .CompteurImage {
+                    position: absolute;
+                    bottom: vars.$spacing-xl;
+                    left: 50%;
+                    transform: translateX(-50%);
+                    color: vars.$color-white;
+                    font-weight: 700;
+                    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+                }
+
+            }
+        }
+
+        // Description du logement
+        .LogementDescription {
+
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: space-evenly;
+            width: 100%;
             gap: vars.$spacing-lg;
+            margin-top: vars.$spacing-lg;
 
-            .Logement {
+            .LogementInfoConteneur {
+                width: 100%;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                gap: vars.$spacing-lg;
+                
+                // Partie du descriptif du logement
+                .Logement {
+                    width: 80%;
+
+                    #NomLogement,
+                    #InfosLogement {
+                        width: 100%;
+                    }
+
+                    // Nom et localisation du logement
+                    #NomLogement {
+                        height: 93px;
+                        display: flex;
+                        flex-direction: column;
+                        align-items: flex-start;
+
+                        p {
+                            margin: 0;
+                        }
+
+                        .Localisation1,
+                        .Localisation2 {
+                            color: vars.$color-primary;
+                            font-weight: 500;
+                            font-size: 20px;
+                            text-overflow: clip;
+                        }
+
+                        .Localisation2 {
+                            display: none;
+                            width: 0;
+                            height: 0;
+                        }
+
+                        #LocalisationBref {
+                            margin-top: vars.$spacing-sm;
+                            font-size: 22px;
+                        }
+
+                    }
+
+                    // Infos du logement (tags, note et propriétaire)
+                    #InfosLogement {
+                        margin-top: vars.$spacing-md;
+
+                        #Tags {
+                            display: flex;
+                            flex-direction: row;
+                            align-items: left;
+                            gap: vars.$spacing-xl;
+
+                        }
+
+                        .TagBox {
+                            background-color: vars.$color-primary;
+                            color: vars.$color-white;
+                            border-radius: vars.$radius-medium;
+                            min-width: 100px;
+                            height: 22px;
+                            padding: 0 vars.$spacing-md;
+                            box-sizing: border-box;
+
+                            @include mixins.flex-center;
+
+                            p {
+                                margin: 0;
+                                text-align: center;
+                                font-weight: 700;
+                                font-size: 14px;
+                            }
+
+                        }
+                    }
+                }
+
+                // Note et propriétaire du logement
+                #InfoNote {
+                    @include mixins.flex-between;
+                    width: 80%;
+
+                    .BoiteEtoile {
+                        width: 130px;
+
+                        display: flex;
+                        flex-direction: row;
+                        align-items: center;
+                        justify-content: space-evenly;
+
+                        .etoile {
+                            width: 24px;
+                            height: 24px;
+
+                            img {
+                                width: 100%;
+                                height: 100%;
+                                object-fit: contain;
+                                display: block;
+                            }
+                        }
+                    }
+
+                    .Equipe {
+                        display: flex;
+                        flex-direction: row;
+                        justify-content: space-between;
+                        gap: vars.$spacing-sm;
+
+                        .Personnel {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-end;
+                            justify-content: space-around;
+                            width: 93px;
+                            height: 42px;
+
+                            p {
+                                color: vars.$color-primary;
+                                font-weight: 500;
+                                margin: 0;
+                                text-align: right;
+                            }
+                        }
+
+                        .ImageProfil {
+                            width: 42px;
+                            height: 42px;
+                            border-radius: 50%;
+                            object-fit: cover;
+                            display: block;
+                            background-color: vars.$color-placeholder;
+                        }
+                    }
+                }
+
+            }
+
+            // Menu déroulant du descriptif et des équipements du logement
+            .MenuInfos {
                 width: 80%;
 
-                #NomLogement,
-                #InfosLogement {
+                .Deroulement {
                     width: 100%;
                 }
 
-                #NomLogement {
-                    height: 93px;
-                    display: flex;
-                    flex-direction: column;
-                    align-items: flex-start;
+
+                .Description {
+                    width: 100%;
+                    padding-left: 0;
+                    padding-right: 0;
 
                     p {
-                        margin: 0;
-                    }
-
-                    .Localisation1,
-                    .Localisation2 {
-                        color: vars.$color-primary;
-                        font-weight: 500;
-                        font-size: 20px;
-                        text-overflow: clip;
-                    }
-
-                    .Localisation2 {
-                        display: none;
-                        width: 0;
-                        height: 0;
-                    }
-
-                    #LocalisationBref {
-                        margin-top: vars.$spacing-sm;
-                        font-size: 22px;
-                    }
-
-                }
-
-                #InfosLogement {
-                    margin-top: vars.$spacing-md;
-
-                    #Tags {
-                        display: flex;
-                        flex-direction: row;
-                        align-items: left;
-                        gap: vars.$spacing-xl;
-
-                    }
-
-                    .TagBox {
-                        background-color: vars.$color-primary;
-                        color: vars.$color-white;
-                        border-radius: vars.$radius-medium;
-                        min-width: 100px;
-                        height: 22px;
-                        padding: 0 vars.$spacing-md;
-                        box-sizing: border-box;
-
-                        @include mixins.flex-center;
-
-                        p {
-                            margin: 0;
-                            text-align: center;
-                            font-weight: 700;
-                            font-size: 14px;
-                        }
-
-                    }
-                }
-            }
-
-            #InfoNote {
-                @include mixins.flex-between;
-                width: 80%;
-
-                .BoiteEtoile {
-                    width: 130px;
-
-                    display: flex;
-                    flex-direction: row;
-                    align-items: center;
-                    justify-content: space-evenly;
-
-                    .etoile {
-                        width: 24px;
-                        height: 24px;
-
-                        img {
-                            width: 100%;
-                            height: 100%;
-                            object-fit: contain;
-                            display: block;
-                        }
-                    }
-                }
-
-                .Equipe {
-                    display: flex;
-                    flex-direction: row;
-                    justify-content: space-between;
-                    gap: vars.$spacing-sm;
-                    //width: 35%;
-
-                    .Personnel {
-                        display: flex;
-                        flex-direction: column;
-                        align-items: flex-end;
-                        justify-content: space-around;
-                        width: 93px;
-                        height: 42px;
-
-                        p {
-                            color: vars.$color-primary;
-                            font-weight: 500;
-                            margin: 0;
-                            text-align: right;
-                        }
-                    }
-
-                    .ImageProfil {
-                        width: 42px;
-                        height: 42px;
-                        border-radius: 50%;
-                        object-fit: cover;
-                        display: block;
-                        background-color: vars.$color-placeholder;
-                    }
-                }
-            }
-
-        }
-
-        .MenuInfos {
-            width: 80%;
-
-            .Deroulement {
-                width: 100%;
-            }
-
-
-            .Description {
-                width: 100%;
-                padding-left: 0;
-                padding-right: 0;
-
-                p {
-                    margin: vars.$spacing-md 0;
-                    display: block;
-                    width: auto;
-                }
-            }
-
-            .Descriptif-Equipement ul {
-                padding-left: 0;
-            }
-        }
-    }
-}
-
-@include mixins.respond-up(vars.$breakpoint-mobile-wide) {
-
-    .LogementSection .LogementDescription .LogementInfoConteneur .Logement #NomLogement {
-
-        .Localisation1,
-        .Localisation2 {
-            font-size: 24px;
-        }
-
-    }
-}
-
-@include mixins.respond-up(vars.$breakpoint-desktop) {
-
-
-    .LogementSection .LogementDescription {
-
-        // Mettre les 2 element cote à cote
-        .LogementInfoConteneur {
-            flex-direction: row;
-            justify-content: center;
-            align-items: flex-start;
-            gap: 15%;
-
-            .Logement {
-                width: 50%;
-                //height: 120px;
-
-                // Une partie du descriptif doit disparaitre
-                #NomLogement {
-                    height: 55px;
-                    margin-bottom: 50px;
-
-                    // Masquer le texte
-                    .Localisation1 {
-                        display: none;
-                        width: 0;
-                        height: 0;
-                    }
-
-                    //Afficher le nouveau text
-                    .Localisation2 {
+                        margin: vars.$spacing-md 0;
                         display: block;
                         width: auto;
-                        height: auto;
                     }
                 }
+
+                .Descriptif-Equipement ul {
+                    padding-left: 0;
+                }
             }
-
-
-
-            // Inverser l'afichage
-            #InfoNote {
-                width: 15%;
-                flex-direction: column-reverse;
-                gap: vars.$spacing-xl;
-
-            }
-
         }
+    }
+    // Partie tablette
+    @include mixins.respond-up(vars.$breakpoint-mobile-wide) {
 
+        .LogementSection .LogementDescription .LogementInfoConteneur .Logement #NomLogement {
 
-
-        .MenuInfos {
-            display: flex;
-            flex-direction: row;
-            justify-content: space-evenly;
-            align-items: flex-start;
-            gap: 5%;
-
-            >.Deroulement {
-                flex: 1 1 0;
-                min-width: 0;
-                width: auto;
+            .Localisation1,
+            .Localisation2 {
+                font-size: 24px;
             }
 
         }
     }
-}
+    // Partie desktop
+    @include mixins.respond-up(vars.$breakpoint-desktop) {
+
+        .LogementSection .LogementDescription {
+
+            // Mettre les informations du logement et le menu déroulant sur la même ligne
+            .LogementInfoConteneur {
+                width: 80%;
+                flex-direction: row;
+                justify-content: space-between;
+                align-items: flex-start;
+                gap: 0;
+
+                .Logement {
+                    width: 50%;
+
+                    // Une partie du descriptif doit disparaitre
+                    #NomLogement {
+                        height: 55px;
+                        margin-bottom: 50px;
+
+                        // Masquer le texte
+                        .Localisation1 {
+                            display: none;
+                            width: 0;
+                            height: 0;
+                        }
+
+                        //Affiche le nouveau texte
+                        .Localisation2 {
+                            display: block;
+                            width: auto;
+                            height: auto;
+                        }
+                    }
+                }
+
+
+
+                // Change l'affichage
+                #InfoNote {
+                    width: 15%;
+                    flex-direction: column-reverse;
+                    gap: vars.$spacing-xl;
+
+                    .BoiteEtoile {
+                        margin-left: auto;
+                    }
+
+                    .Equipe {
+                        width: 100%;
+                        justify-content: flex-end;
+                    }
+                }
+
+            }
+
+
+
+            .MenuInfos {
+                display: flex;
+                flex-direction: row;
+                justify-content: space-evenly;
+                align-items: flex-start;
+                gap: 5%;
+
+                >.Deroulement {
+                    flex: 1 1 0;
+                    min-width: 0;
+                    width: auto;
+                }
+
+            }
+        }
+    }

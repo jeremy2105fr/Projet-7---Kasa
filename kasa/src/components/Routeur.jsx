@@ -1,12 +1,12 @@
 // Gère le routage des pages et l'affichage des composants correspondants
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 
-// Importer les différente pages
+// Importer les différentes pages
 import HomePage from '../pages/HomePage.jsx'
 import ProposPage from '../pages/ProposPage.jsx'
 import LogementPage from '../pages/LogementPage.jsx'
 
-// Page d'Erreur P 404 - Toujour en dernier chemin -  Doit ramener sur cette page si chemin incorrect
+// Page d'Erreur 404 - Toujour en dernier chemin - Doit ramener sur cette page si chemin incorrect
 import Erreur from '../pages/Erreur.jsx'
 
 

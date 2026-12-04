@@ -85,13 +85,15 @@ function Logement_Section() {
         <div id="FondCaroussel">
           <img src={images[imageIndex]} alt={`${logement.title} - image ${imageIndex + 1}`} />
         </div>
+
         {images.length > 1 && (
+          // Gestion des flèches de navigation et du compteur d'images
           <div className="MenuFleche">
-            <button type="button" aria-label="Image précédente" onClick={imagePrecedente}>
-              <img src={Vector} id="FlecheGauche" alt="" />
+            <button id="FlecheGauche" type="button" aria-label="Image précédente" onClick={imagePrecedente}>
+              <img src={Vector} alt="" />
             </button>
-            <button type="button" aria-label="Image suivante" onClick={imageSuivante}>
-              <img src={Vector} id="FlecheDroite" alt="" />
+            <button id="FlecheDroite" type="button" aria-label="Image suivante" onClick={imageSuivante}>
+              <img src={Vector} alt="" />
             </button>
             <span className="CompteurImage" aria-live="polite">
               {imageIndex + 1}/{images.length}
@@ -99,6 +101,7 @@ function Logement_Section() {
           </div>
         )}
       </div>
+      
       {/* Informations sur le logement */}
       <div className="LogementDescription">
         <div className="LogementInfoConteneur">

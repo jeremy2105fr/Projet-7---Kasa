@@ -1,21 +1,25 @@
+// Mixins SCSS pour les styles réutilisables
+
+// Centrer un élément avec flexbox
 @mixin flex-center {
     display: flex;
     align-items: center;
     justify-content: center;
 }
-
+// Aligner les éléments et rajouter de l'espace entre eux
 @mixin flex-between {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
+// Fixe la taille d'une image
 @mixin cover-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
+// Media queries pour les différents points de rupture
 @mixin respond-up($breakpoint) {
     @media (min-width: $breakpoint) {
         @content;

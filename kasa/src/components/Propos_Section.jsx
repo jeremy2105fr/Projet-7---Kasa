@@ -24,13 +24,14 @@ const sections = [
 ]
 
 function Propos_Section() {
+  // Utilise le hook personnalisé pour gérer l'état des sous-menus Ouvert/ Basculer et Fermer et les classes CSS associées.
   const { menuOuvert, basculerMenu, classeMenu } = useSousMenu()
 
   return (
     <section className='Propos_Section'>
       {sections.map((section, index) => {
         const idContenu = `propos-contenu-${index}`
-
+        // Contient un sous-menu rouge qui affiche un titre et un bouton pour afficher / masquer le contenue associé.
         return (
           <div className="Deroulement" key={section.titre}>
             <div className="MenuRouge">

@@ -1,9 +1,12 @@
 @use '../base/variables' as vars;
 @use '../base/mixins' as mixins;
 
+
+// Affichage et Annimation du menu déroulant
 .Deroulement {
     width: 80%;
 
+    // Affichage du menu
     .MenuRouge {
         background-color: vars.$color-primary;
         height: 30px;
@@ -11,6 +14,7 @@
         width: 100%;
         box-sizing: border-box;
 
+        // Centre le texte et l'image
         @include mixins.flex-between;
         padding: 0 vars.$spacing-lg;
 
@@ -25,6 +29,7 @@
             transition: transform 0.2s ease;
         }
 
+        // Bouton du menu et son animation
         button {
             @include mixins.flex-center;
             padding: 0;
@@ -38,6 +43,7 @@
         }
     }
 
+    // Affichage du contenu du menu
     .Description {
         display: grid;
         grid-template-rows: 0fr;
@@ -47,6 +53,7 @@
         box-sizing: border-box;
         transition: grid-template-rows 0.3s ease, opacity 0.2s ease, padding 0.3s ease;
 
+        // Contenue du menu caché initalement
         .DescriptionContenu {
             min-height: 0;
             overflow: hidden;
@@ -54,16 +61,19 @@
     }
 }
 
+// Equipement
 .Descriptif-Equipement ul {
     list-style-type: none;
 }
 
+ // Description ouverte
 .Description.Ouvert {
     grid-template-rows: 1fr;
     opacity: 1;
     padding-top: 2px;
 }
 
+ // Description fermée
 @media (prefers-reduced-motion: reduce) {
     .Deroulement .Description,
     .Deroulement .MenuRouge img {
@@ -71,6 +81,7 @@
     }
 }
 
+// Description ouverte
 .LogementDescription .MenuInfos {
     display: flex;
     align-content: center;
@@ -79,5 +90,3 @@
     flex-direction: column;
     gap: vars.$spacing-xs;
 }
-
-//.MenuRouge img {transform: rotate(180deg) ;}

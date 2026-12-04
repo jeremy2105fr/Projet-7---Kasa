@@ -1,54 +1,56 @@
 @use '../base/variables' as vars;
 @use '../base/mixins' as mixins;
 
-.SectionErreur {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    height: 450px;
+// Affichage et apparance de la page d'erreur
 
-    img {
-        width: 45%;
-    }
-
-    .TexteErrata {
-        width: 260px;
-        height: 56px;
-
-        @include mixins.flex-center;
-        flex-direction: column;
-        text-align: center;
-
-        gap: 0;
-
-        p {
-            color: vars.$color-primary;
-            font-size: 18px;
-            margin: 1px;
-        }
-    }
-
-    a {
-        text-decoration: none;
-        color: vars.$color-black;
-    }
-
-    a:hover {
-        border-bottom: 1px vars.$color-black solid;
-    }
-}
-
-@include mixins.respond-up(vars.$breakpoint-tablet) {
+    // Partie mobile
     .SectionErreur {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        height: 450px;
+        // Image 404 de la page d'erreur
         img {
-            width: 60%;
+            width: 45%;
         }
-
+        // Texte
         .TexteErrata {
-            width: 100%;
-            flex-direction: row;
-            gap: 3px;
+            width: 260px;
+            height: 56px;
+
+            @include mixins.flex-center;
+            flex-direction: column;
+            text-align: center;
+            gap: 0;
+
+            p {
+                color: vars.$color-primary;
+                font-size: 18px;
+                margin: 1px;
+            }
+        }
+        // Lien vers la page d'accueil
+        a {
+            text-decoration: none;
+            color: vars.$color-black;
+        }
+        a:hover {
+            border-bottom: 1px vars.$color-black solid;
         }
     }
-}
+
+    // Partie tablette et desktop
+    @include mixins.respond-up(vars.$breakpoint-tablet) {
+        .SectionErreur {
+            img {
+                width: 60%;
+            }
+
+            .TexteErrata {
+                width: 100%;
+                flex-direction: row;
+                gap: 3px;
+            }
+        }
+    }

@@ -1,4 +1,5 @@
 // Gère la partie footer
+
 //importation images
 import LogoFooter from '../style/assets/logos/logo_footer.png'
 

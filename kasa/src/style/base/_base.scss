@@ -2,11 +2,11 @@
 @use './variables' as vars;
 @use './mixins' as mixins;
 
+// Conteneur principal de l'application
 #root {
     max-width: vars.$breakpoint-tablet - 1px;
     min-height: 100vh;
     min-height: 100dvh;
-    // background-color: rgb(124, 124, 224);
 
     display: flex;
     flex-direction: column;
@@ -19,7 +19,6 @@
     #root {
         max-width: vars.$breakpoint-desktop - 1px;
         padding: 0 8% 0 8%;
-        // background-color: rgb(233, 169, 169);
     }
 
 }
@@ -29,6 +28,5 @@
     #root {
         max-width: 100%;
         padding: 0 12% 0 12%;
-        // background-color: rgb(162, 232, 162);
     }
 }
