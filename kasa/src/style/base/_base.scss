@@ -4,6 +4,8 @@
 
 #root {
     max-width: vars.$breakpoint-tablet - 1px;
+    min-height: 100vh;
+    min-height: 100dvh;
     // background-color: rgb(124, 124, 224);
 
     display: flex;

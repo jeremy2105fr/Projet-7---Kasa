@@ -20,8 +20,8 @@ function Routeur() {
         <Route path="/" element={<HomePage />} />
         <Route path="/a-propos" element={<ProposPage />} />
         <Route path="/logement/:id" element={<LogementPage />} />
+
         <Route path="/404" element={<Erreur />} />
-        
         <Route path="*" element={<Erreur />} />
       </Routes>
 

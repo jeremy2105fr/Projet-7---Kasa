@@ -7,7 +7,7 @@
     background-position: center;
     background-repeat: no-repeat;
 
-    width: 99%;
+    width: 90%;
     height: 111px;
     margin-top: vars.$spacing-md;
 
@@ -41,8 +41,20 @@
 
 }
 
+@include mixins.respond-up(vars.$breakpoint-tablet) {
+    .BaniereBoite {
+        width: 90%;
+        height: 90px;
+
+        .titre p {
+            font-size: 22px;
+        }
+    }
+}
+
 @include mixins.respond-up(vars.$breakpoint-desktop) {
     .BaniereBoite {
+        width: 99%;
         height: 223px;
 
         .titre {
