@@ -4,7 +4,7 @@ function Baniere() {
     <>
      <div className="BaniereBoite">
         <div className="titre">
-            <p>Chez vous,</p> 
+            <p>Chez vous, </p> 
             <p>partout et ailleurs</p>
         </div>
      </div>
